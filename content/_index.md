@@ -34,8 +34,11 @@ I spend as much time on software and computing as I do on the physics itself. Si
 
 ## Funding
 
-I've been awarded more than $4.5M in external funding as PI or co-PI, including:
+I've been awarded more than $7M in external funding as PI or co-PI, including:
 
+- **Intensity Frontier Studies at the University of Mississippi**
+  - $2.6 million over four years, from 2026
+  - Co-Principal Investigator, U.S. Department of Energy (HEP)
 - **Establishing a Scientific Computing Hub at the University of Mississippi**
   - $1,800,000, 2025–2027
   - Principal Investigator, U.S. Department of Energy EPSCoR, award DE-SC0026215
