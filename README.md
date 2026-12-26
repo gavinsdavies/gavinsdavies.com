@@ -40,7 +40,8 @@ automatically, no menu or index changes needed.
 
 English is the default/canonical language (served at `/`, no prefix).
 Translated homepages live at `content/_index.<lang>.md` (`es`, `fr`, `da`,
-`de`), currently short drafts rather than full translations. A few things to
+`de`), currently short drafts rather than full translations. The bio and button
+labels for each language are under `languages:` in `config/_default/hugo.yaml`. A few things to
 know if you touch this:
 
 - Every translation of a page must share the same `translationKey` in its
@@ -67,10 +68,13 @@ Hugo module cache otherwise):
   generated srcset, then the `_index.md` content sections).
 - `layouts/404.html` — the not-found page.
 - `layouts/_partials/social_icons.html` — overrides PaperMod's social icon
-  partial to fix accessible names/casing and add the INSPIRE-HEP icon.
-- `layouts/_partials/extend_footer.html` — PaperMod's footer extension hook.
+  partial to show a text label beside each icon and add the INSPIRE icon.
+- `layouts/_partials/extend_footer.html` — PaperMod's footer extension hook (the memoji).
 - `layouts/shortcodes/byline.html` — the `{{< byline >}}` shortcode used in
   blog posts, so the author byline markup isn't duplicated per post.
+
+The memoji uses the `.memoji` class in `assets/css/extended/custom.css`, which gives
+it one shape and a white background so it stays visible in dark mode.
 
 Everything else (header, search, list/single templates, etc.) comes
 unmodified from the theme.

@@ -3,8 +3,7 @@
     {{- $name := trim .name " " | lower }}
     {{- $label := .title | default (.name | title) }}
     <a href="{{ trim .url " " | safeURL }}" target="_blank" rel="noopener noreferrer me"
-        class="social-icon social-icon--{{ $name }}"
-        title="{{ $label }}" aria-label="{{ $label }}">
+        class="social-icon social-icon--{{ $name }}">
         {{- if eq $name "inspire" -}}
         <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -16,6 +15,7 @@
         {{- else -}}
         <span aria-hidden="true">{{ partial "svg.html" . }}</span>
         {{- end -}}
+        {{ $label }}
     </a>
     {{- end }}
 </div>

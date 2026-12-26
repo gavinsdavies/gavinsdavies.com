@@ -59,7 +59,12 @@ languages:
     title: Gavin S. Davies
     params:
       profileMode:
-        subtitle: "Associate Professor of Physics & Astronomy at the University of Mississippi, working on neutrino oscillations with NOvA, DUNE, and EMPHATIC. British, born in Germany: 🇬🇧🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿🇩🇪"
+        subtitle: "Associate Professor of Physics & Astronomy at the University of Mississippi, working on neutrino oscillations with NOvA, DUNE, and EMPHATIC. British, born in Germany."
+        buttons:
+          - name: UM Neutrino group
+            url: https://umneutrino.org
+          - name: CV
+            url: /uploads/cv.pdf
   es:
     label: Español
     locale: es
@@ -67,7 +72,12 @@ languages:
     title: Gavin S. Davies
     params:
       profileMode:
-        subtitle: "Profesor Asociado de Física y Astronomía en la Universidad de Mississippi, físico experimental de partículas. Traducción completa pendiente. Británico, nacido en Alemania: 🇬🇧🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿🇩🇪"
+        subtitle: "Profesor Asociado de Física y Astronomía en la Universidad de Mississippi, físico experimental de partículas. Británico, nacido en Alemania."
+        buttons:
+          - name: Grupo UM Neutrino
+            url: https://umneutrino.org
+          - name: CV
+            url: /uploads/cv.pdf
   da:
     label: Dansk
     locale: da
@@ -75,7 +85,12 @@ languages:
     title: Gavin S. Davies
     params:
       profileMode:
-        subtitle: "Lektor (Associate Professor) i fysik og astronomi ved University of Mississippi, eksperimentel partikelfysiker. Fuld oversættelse kommer senere. Britisk, født i Tyskland: 🇬🇧🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿🇩🇪"
+        subtitle: "Lektor (Associate Professor) i fysik og astronomi ved University of Mississippi, eksperimentel partikelfysiker. Britisk, født i Tyskland."
+        buttons:
+          - name: UM Neutrino-gruppen
+            url: https://umneutrino.org
+          - name: CV
+            url: /uploads/cv.pdf
   fr:
     label: Français
     locale: fr
@@ -83,7 +98,12 @@ languages:
     title: Gavin S. Davies
     params:
       profileMode:
-        subtitle: "Professeur associé de physique et d'astronomie à l'Université du Mississippi, physicien expérimental des particules. Traduction complète à venir. Britannique, né en Allemagne : 🇬🇧🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿🇩🇪"
+        subtitle: "Professeur associé de physique et d'astronomie à l'Université du Mississippi, physicien expérimental des particules. Britannique, né en Allemagne."
+        buttons:
+          - name: Groupe UM Neutrino
+            url: https://umneutrino.org
+          - name: CV
+            url: /uploads/cv.pdf
   de:
     label: Deutsch
     locale: de
@@ -91,4 +111,9 @@ languages:
     title: Gavin S. Davies
     params:
       profileMode:
-        subtitle: "Außerordentlicher Professor (Associate Professor) für Physik und Astronomie an der University of Mississippi, experimenteller Teilchenphysiker. Vollständige Übersetzung folgt. Britisch, geboren in Deutschland: 🇬🇧🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿🇩🇪"
+        subtitle: "Außerordentlicher Professor (Associate Professor) für Physik und Astronomie an der University of Mississippi, experimenteller Teilchenphysiker. Britisch, geboren in Deutschland."
+        buttons:
+          - name: UM Neutrino-Gruppe
+            url: https://umneutrino.org
+          - name: CV
+            url: /uploads/cv.pdf

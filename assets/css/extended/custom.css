@@ -12,11 +12,34 @@
   --content: #1f2937;
   --hljs-bg: #f4f7f8;
   --code-bg: #f4f7f8;
+  --code-block-bg: #14161b; /* dark enough for the pink in code samples */
   --border: #d9e2e5;
   --gav-teal: #0f766e;
+  --measure: 44rem; /* longest comfortable line of prose */
 }
 
-.dark {
+/* The theme gives list pages a different background from posts. */
+.list {
+  background: var(--theme);
+}
+
+.main .post-content :is(p, ul, ol),
+.post-single:not(.home-sections) {
+  max-width: var(--measure);
+}
+
+/* The memoji is black line art on a transparent background, so it needs its
+   own white in dark mode. One shape everywhere, matching the header logo. */
+.memoji,
+.logo img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #fff;
+  border-radius: 22%;
+}
+
+/* Same selector as the theme uses, so these values win in dark mode. */
+:root[data-theme="dark"] {
   --theme: #111827;
   --entry: #172033;
   --primary: #f8fafc;
@@ -25,6 +48,7 @@
   --content: #e5e7eb;
   --hljs-bg: #0f172a;
   --code-bg: #0f172a;
+  --code-block-bg: #0b1020;
   --border: #334155;
   /* Brightened from the light-mode teal for contrast against a dark
      background, but kept one step short of teal-400 (#2dd4bf) so it still
@@ -37,6 +61,7 @@
   grid-template-columns: 200px 1fr;
   gap: 2rem;
   align-items: start;
+  min-height: 0;
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--border);
 }
@@ -52,8 +77,8 @@
 .profile-image img {
   display: block;
   width: 100%;
-  border: 1px solid var(--gav-teal);
-  border-radius: 4px;
+  height: auto;
+  border-radius: var(--radius);
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 20%;
@@ -67,9 +92,14 @@
   text-align: left;
 }
 
+/* The theme clamps this to three lines, which cut the bio off on phones. */
 .hero-content .entry-content {
-  text-align: left;
-  margin: 0;
+  display: block;
+  overflow: visible;
+  max-width: var(--measure);
+  margin: 0.5rem 0 0;
+  color: var(--content);
+  font-size: 18px;
 }
 
 .home-profile .buttons {
@@ -78,34 +108,58 @@
 }
 
 .hero-education {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 1.25rem;
+  margin-top: 0.5rem;
+  color: var(--secondary);
+  font-size: 16px;
 }
 
-.hero-education-icon {
+.hero-content .buttons {
+  margin: 1.25rem 0;
+}
+
+.button--primary {
+  background: var(--gav-teal);
+  color: var(--theme);
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.home-profile .social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.home-profile .social-icons a {
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  font-size: 16px;
+}
+
+.flags {
+  white-space: nowrap;
+}
+
+/* The INSPIRE badge is navy, so it needs an edge on the dark background. */
+[data-theme="dark"] .social-icon--inspire svg {
+  border: 1px solid var(--border);
+}
+
+.home-profile .social-icons a:hover {
+  color: var(--gav-teal);
+}
+
+.home-profile .social-icons span {
+  display: inline-flex;
+}
+
+.home-profile .social-icons svg {
   width: 20px;
   height: 20px;
-  fill: var(--gav-teal);
-  flex-shrink: 0;
-}
-
-.hero-education-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.3;
-}
-
-.hero-education-degree {
-  font-size: 14px;
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.hero-education-institution {
-  font-size: 12.5px;
-  color: var(--secondary);
 }
 
 @media (max-width: 600px) {
@@ -116,10 +170,21 @@
   .hero-photo-wrapper {
     width: 140px;
   }
+
+  /* Close the gap between the name and the switches when they wrap. */
+  .logo {
+    line-height: 2.5rem;
+    padding-top: 0.5rem;
+  }
 }
 
 .home-sections {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
+}
+
+/* The theme resets every margin and only restores them for posts. */
+.home-sections .post-content :is(p, ul) {
+  margin-bottom: 1.25rem;
 }
 
 .home-sections .post-content section {
@@ -140,31 +205,42 @@
 .section-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 2rem 0 0;
+  gap: 0.25rem 1.5rem;
 }
 
 .section-tab {
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--secondary);
   font: inherit;
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--gav-teal);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--gav-teal);
+  font-size: 16px;
   cursor: pointer;
 }
 
+.section-tab:hover {
+  color: var(--primary);
+  border-color: var(--border);
+}
+
 .section-tab.active {
-  background: var(--gav-teal);
-  color: var(--theme);
+  color: var(--primary);
+  border-color: var(--gav-teal);
+}
+
+/* The selected tab already shows the heading's words. */
+.post-content.js-tabs section > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .post-content.js-tabs section {
+  position: relative;
   border-top: none;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   padding-top: 0;
 }
 
@@ -178,82 +254,42 @@
   display: none;
 }
 
-.post-content.js-tabs section:focus-visible {
-  outline: 2px solid var(--gav-teal);
-  outline-offset: 4px;
-}
-
-/* Funding and Teaching are lists, not prose. Previously these were
-   colored-left-border rounded cards (the same shape .callout below still
-   uses) -- a recognizable AI-generated-site tell. Hairline top-rule rows
-   read as a CV/publication list instead, matching the rest of the page's
-   flat, borderless treatment. */
+/* Funding and Teaching read as rows separated by hairlines, like a CV. */
 .home-sections .post-content .section-list ul {
   list-style: none;
   margin: 1rem 0;
   padding: 0;
 }
 
-.home-sections .post-content .section-list li {
-  padding: 0.85rem 0;
+.home-sections .post-content .section-list > ul > li {
+  padding: 0.75rem 0;
   border-top: 1px solid var(--border);
 }
 
-.home-sections .post-content .section-list li:first-child {
-  border-top: none;
-  padding-top: 0;
-}
-
-/* Keep the compact language/level data aligned as one readable row. The
-   longer personal note stays in the prose below instead of stretching one
-   item out of proportion with the other three. */
-.home-sections .post-content .language-levels ul {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  list-style: none;
-  margin: 1.25rem 0;
-  padding: 0;
-  border-block: 1px solid var(--border);
-}
-
-.home-sections .post-content .language-levels li {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0.35rem;
+.home-sections .post-content .section-list li ul {
   margin: 0;
-  padding: 0.8rem 0.5rem;
-  color: var(--gav-teal);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
 }
 
-.home-sections .post-content .language-levels li + li {
-  border-inline-start: 1px solid var(--border);
+.home-sections .post-content .section-list li li {
+  color: var(--secondary);
+  font-size: 16px;
 }
 
-.home-sections .post-content .language-levels li strong {
-  color: var(--primary);
-}
-
-@media (max-width: 600px) {
-  .home-sections .post-content .language-levels ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .home-sections .post-content .language-levels li:nth-child(3) {
-    border-inline-start: none;
-  }
-
-  .home-sections .post-content .language-levels li:nth-child(n + 3) {
-    border-top: 1px solid var(--border);
-  }
+.home-sections .post-content .language-levels ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  list-style: none;
+  padding: 0;
 }
 
 .post-content a,
 .entry-content a {
-  box-shadow: 0 1px 0 var(--gav-teal);
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-color: var(--gav-teal);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25rem;
 }
 
 .post-content a:hover,
@@ -261,52 +297,60 @@
   color: var(--gav-teal);
 }
 
-.not-found-memoji {
+.missing-page a {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.missing-page {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   text-align: center;
   padding: 4rem 1rem;
 }
 
-.not-found-memoji h1 {
-  font-size: clamp(48px, 12vw, 96px);
-  font-weight: 700;
-  color: var(--gav-teal);
-  margin: 0.5rem 0 0;
-}
-
+/* The theme fixes the footer's height, which pushed this off the page. */
 .footer-memoji {
   display: flex;
   justify-content: center;
-  margin-top: 0.5rem;
-  opacity: 0.7;
+  padding-bottom: 1.5rem;
 }
 
-/* Brand-color social icons where an official brand color exists.
-   Github and email stay currentColor: Github's mark is monochrome by
-   design, and a plain envelope has no brand to represent. */
-.social-icon--linkedin svg {
-  color: #0a66c2;
+/* On other languages the Blog link is absolute because posts are only in
+   English, and the theme then marks it as an external site. */
+.menu a[href*="/blog/"] svg {
+  display: none;
 }
 
-.social-icon--orcid svg {
-  color: #a6ce39;
+/* Blog list: rows instead of floating cards. */
+.post-entry {
+  margin: 0;
+  padding: 1.25rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  transition: none;
 }
 
-.social-icon--googlescholar svg {
-  color: #4285f4;
+.post-entry:hover,
+.post-entry:focus-within {
+  transform: none;
 }
 
-/* Inspire is a faithful reproduction of inspirehep.net's own favicon
-   badge, so it keeps its fixed navy/white colors rather than following
-   currentColor like the other brand icons (rounding comes from the SVG's
-   own rx="3", no CSS radius needed). In dark mode the badge's navy is
-   close enough to the page background that it loses its edge, so give it
-   a hairline border there rather than reworking its brand-accurate fill. */
-.dark .social-icon--inspire svg {
-  border: 1px solid var(--border);
+.post-entry .entry-header h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--gav-teal);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3rem;
+}
+
+.post-entry .entry-content {
+  display: block;
+  max-width: var(--measure);
+  font-size: 16px;
 }
 
 .post-byline {
@@ -319,35 +363,7 @@
 }
 
 .post-byline img {
-  border-radius: 50%;
   margin: 0;
-}
-
-.tool-icons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin: 1rem 0 1.5rem;
-}
-
-.tool-icon {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--primary);
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.tool-icon:hover {
-  color: var(--gav-teal);
-}
-
-.tool-icon svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-  flex-shrink: 0;
 }
 
 .palette-swatch {
@@ -357,7 +373,7 @@
   margin: 1rem 0 1.5rem;
 }
 
-.palette-swatch figure {
+.post-content .palette-swatch figure {
   margin: 0;
   text-align: center;
 }
@@ -370,27 +386,9 @@
   border: 1px solid var(--border);
 }
 
-.palette-swatch figcaption {
+.post-content .palette-swatch figcaption {
   margin-top: 0.3rem;
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 400;
   color: var(--secondary);
-}
-
-.callout {
-  margin: 1rem 0 1.5rem;
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  border-inline-start: 3px solid var(--gav-teal);
-  background: var(--entry);
-  font-size: 14px;
-}
-
-.callout-title {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gav-teal);
 }

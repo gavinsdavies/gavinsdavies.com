@@ -1,4 +1,4 @@
 ---
-title: Writing
-description: Posts from Gavin S. Davies on neutrino physics, software, and academic life.
+title: Blog
+description: Neutrino physics, software, and academic life.
 ---

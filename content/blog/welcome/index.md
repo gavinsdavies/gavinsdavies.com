@@ -6,6 +6,7 @@ authors:
 summary: >
   An introduction to my current research setup: the experiments, the roles,
   and the group behind the work.
+ShowToc: false # four short sections
 tags:
   - meta
   - neutrinos

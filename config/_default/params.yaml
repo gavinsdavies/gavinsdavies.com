@@ -4,7 +4,8 @@ defaultTheme: auto
 ShowReadingTime: true
 ShowShareButtons: false
 ShowPostNavLinks: true
-ShowBreadCrumbs: true
+ShowBreadCrumbs: false
+hideAuthor: true # single-author site; posts carry the byline instead
 ShowCodeCopyButtons: true
 ShowToc: true
 TocOpen: false
@@ -30,16 +31,12 @@ label:
 profileMode:
   enabled: true
   title: Gavin S. Davies
-  subtitle: Associate Professor of Physics & Astronomy at the University of Mississippi, working on neutrino oscillations with NOvA, DUNE, and EMPHATIC.
+  flags: "🇬🇧🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿🇩🇪"
+  # subtitle and button labels are set per language in hugo.yaml
   imageUrl: /img/me.jpg
   imageTitle: Gavin S. Davies
   imageWidth: 200
   imageHeight: 250
-  buttons:
-    - name: Research Group
-      url: https://www.umneutrino.org
-    - name: CV
-      url: /uploads/cv.pdf
   education:
     degree: PhD in Physics
     year: 2011
@@ -62,7 +59,7 @@ socialIcons:
     title: Google Scholar
     url: https://scholar.google.com/citations?user=Yg5rE2YAAAAJ
   - name: inspire
-    title: Inspire-HEP
+    title: INSPIRE
     url: https://inspirehep.net/authors/1068224
 
 fuseOpts:
