@@ -12,13 +12,14 @@ TocOpen: false
 hideFooter: false
 
 assets:
-  favicon: /img/gsd-memoji.svg
+  # The memoji with its own white background, so it shows on dark browser tabs.
+  favicon: /img/favicon.svg
 
 # Fallback share-card image for og:image/twitter:image on pages that don't
-# set their own cover image. A raster headshot is used rather than the
-# memoji SVG since Twitter/Facebook don't render SVG share-card images.
+# set their own cover image. 1200x630 PNG, since Twitter/Facebook don't
+# render SVG and need at least 300px of width for a large preview.
 images:
-  - /img/me.jpg
+  - /img/share-card.png
 
 schema:
   publisherType: Person
